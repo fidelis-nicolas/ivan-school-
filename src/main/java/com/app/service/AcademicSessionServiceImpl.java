@@ -4,13 +4,14 @@ import com.app.dao.AcademicSessionDAO;
 import com.app.entity.AcademicSession;
 
 import java.util.List;
+import java.util.Objects;
 
 public class AcademicSessionServiceImpl implements AcademicSessionService{
 
-    private AcademicSessionDAO academicSessionDAO;
+    private final AcademicSessionDAO academicSessionDAO;
 
     public AcademicSessionServiceImpl(AcademicSessionDAO academicSessionDAO) {
-        this.academicSessionDAO = academicSessionDAO;
+        this.academicSessionDAO = Objects.requireNonNull(academicSessionDAO);
     }
 
     @Override
@@ -24,17 +25,20 @@ public class AcademicSessionServiceImpl implements AcademicSessionService{
 
     @Override
     public void update(AcademicSession academicSession) {
-
+        if (getByID(academicSession.getSessionId()) == null) {
+            throw new IllegalArgumentException("Academic session does not exist: " + academicSession.getSessionId());
+        }
+        academicSessionDAO.updateAcademicSession(academicSession);
     }
 
     @Override
     public void create(AcademicSession academicSession) {
-
+        academicSessionDAO.createAcademicSession(academicSession);
     }
 
     @Override
     public List<AcademicSession> getAll() {
-        return List.of();
+        return academicSessionDAO.getAll();
     }
 
     @Override

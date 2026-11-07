@@ -1,4 +1,4 @@
-package com.app;
+package test.java.com.app;
 
 import junit.framework.Test;
 import junit.framework.TestCase;

@@ -6,8 +6,9 @@ import java.sql.SQLException;
 
 public class DBConnect {
     public static Connection connect() throws SQLException {
-        Connection connection = DriverManager.
-                getConnection("jdbc:mysql://localhost:3306/practice_school", "root", "");
-        return connection;
+        String url = System.getProperty("school.db.url", "jdbc:mysql://localhost:3306/practice_school");
+        String user = System.getProperty("school.db.user", "root");
+        String password = System.getProperty("school.db.password", "");
+        return DriverManager.getConnection(url, user, password);
     }
 }

@@ -8,7 +8,7 @@ public class Class {
     private String className;
     private String gradeLevel;
     private String section;
-    private int teacherId;
+    private Integer teacherId;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -58,11 +58,11 @@ public class Class {
         this.section = section;
     }
 
-    public int getTeacherId() {
+    public Integer getTeacherId() {
         return teacherId;
     }
 
-    public void setTeacherId(int teacherId) {
+    public void setTeacherId(Integer teacherId) {
         this.teacherId = teacherId;
     }
 

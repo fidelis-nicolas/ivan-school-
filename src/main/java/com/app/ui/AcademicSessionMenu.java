@@ -1,10 +1,7 @@
 package com.app.ui;
 
-import com.app.entity.AcademicSession;
 import com.app.service.AcademicSessionService;
 
-import java.sql.SQLOutput;
-import java.time.LocalDate;
 import java.util.Scanner;
 
 public class AcademicSessionMenu {
@@ -31,19 +28,19 @@ public class AcademicSessionMenu {
 
             switch (choice) {
                 case "1":
-                    createAcademicSession();
+
                     break;
                 case "2":
-                    updateAcademicSession();;
+                    System.out.println();
                     break;
                 case "3":
-                    delete();
+                    System.out.println();
                     break;
                 case "4":
-                   getAllAcademicSession();
+                    academicSessionService.getAll();
                     break;
                 case "5":
-                    getById();
+                    System.out.println();
                     break;
                 case "6":
                     isRunning = false;
@@ -52,73 +49,5 @@ public class AcademicSessionMenu {
                     System.out.println("Invalid choice. Please try again.");
             }
         }
-    }
-    public void getAllAcademicSession(){
-        for(AcademicSession academicSession: academicSessionService.getAll()){
-            System.out.println(academicSession.getSessionName());
-            System.out.println(academicSession.getSessionId());
-            System.out.println(academicSession.getCurrent());
-            System.out.println(academicSession.getStartDate());
-            System.out.println(academicSession.getCreatedAt());
-        }
-
-    }
-
-    public void createAcademicSession(){
-        System.out.println("Session name ");
-        String sesionName = scanner.nextLine();
-        System.out.println("Start date ");
-        String startDate = scanner.nextLine();
-        System.out.println("End date ");
-        String endDate = scanner.nextLine();
-        System.out.println("Is the session current yes/no ");
-        String current = scanner.nextLine();
-        boolean isCurrent = false;
-        if (current.equalsIgnoreCase("yes")){
-        isCurrent = true;
-        }
-        AcademicSession academicSession = new AcademicSession();
-        academicSession.setSessionName(sesionName);
-        academicSession.setStartDate(LocalDate.parse(startDate));
-        academicSession.setEndDate(LocalDate.parse(endDate));
-        academicSession.setCurrent(isCurrent);
-
-        academicSessionService.create(academicSession);
-    }
-
-    public void updateAcademicSession (){
-        System.out.println("Enter the id of the academic session: ");
-        int id = scanner.nextInt();
-        System.out.println("Session name ");
-        String sesionName = scanner.next();
-        System.out.println("Start date in YYYY-MM-DD format");
-        String startDate = scanner.next();
-        System.out.println("End date in YYYY-MM-DD format");
-        String endDate = scanner.next();
-        System.out.println("Is the session current yes/no ");
-        String current = scanner.next();
-        boolean isCurrent = false;
-        if (current.equalsIgnoreCase("yes")){
-            isCurrent = true;
-        }
-        AcademicSession academicSession = new AcademicSession();
-        academicSession.setSessionId(id);
-        academicSession.setSessionName(sesionName);
-        academicSession.setStartDate(LocalDate.parse(startDate));
-        academicSession.setEndDate(LocalDate.parse(endDate));
-        academicSession.setCurrent(isCurrent);
-
-        academicSessionService.update(academicSession);
-    }
-
-    public void delete (){
-        System.out.println("Enter academic session id: ");
-        int id = scanner.nextInt();
-        academicSessionService.delete(id);
-    }
-    public void getById () {
-        System.out.println("Enter academic session id: ");
-        int id = scanner.nextInt();
-        System.out.println(academicSessionService.getByID(id));
     }
 }

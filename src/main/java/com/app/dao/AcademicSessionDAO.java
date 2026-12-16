@@ -9,6 +9,7 @@ import java.util.List;
 public class AcademicSessionDAO {
     public void createAcademicSession(AcademicSession session) {
         String sql = "insert into academicsession (session_name, start_date, end_date, is_current, created_at, updated_at) values (?,?,?,?,now(),null)";
+
         try (Connection connect = DBConnect.connect();
              PreparedStatement preparedStatement = connect.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             preparedStatement.setString(1, session.getSessionName());
